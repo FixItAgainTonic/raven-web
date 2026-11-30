@@ -49,7 +49,8 @@ p { margin: 0; text-wrap: pretty; }
 .hero { text-align: center; padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(56px, 9vw, 104px); }
 /* The crow's clips are 60 fps video, rendered on the page's black. Browsers show a video's blacks a touch darker
    than the page's, so each clip fades out towards its edge over a long way: no visible frame, no disc. */
-.hero .nero, .closing video.aside { -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 98%); mask-image: radial-gradient(closest-side, #000 45%, transparent 98%); }
+.hero .nero { -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 98%); mask-image: radial-gradient(closest-side, #000 45%, transparent 98%); }
+.closing video.aside { -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
 .hero .nero { display: block; width: clamp(260px, 52vw, 460px); height: auto; margin: 0 auto clamp(-36px, -4vw, -10px); }
 .hero h1 { font-size: clamp(38px, 7vw, 76px); margin: 0 auto; max-width: 15ch; }
 .hero .sub { font: italic clamp(21px, 3vw, 30px)/1.25 var(--serif); color: var(--crimson-2); margin-top: 16px; }
@@ -107,7 +108,8 @@ p { margin: 0; text-wrap: pretty; }
 
 .closing { text-align: center; padding-top: clamp(40px, 7vw, 72px); padding-bottom: clamp(64px, 10vw, 120px); border-top: 1px solid var(--line); }
 .closing p { color: var(--text-2); margin-top: 14px; }
-.closing .aside { display: block; width: clamp(200px, 36vw, 300px); height: auto; margin: 0 auto -18px; }
+/* The cawing crow stands in a dark crimson glow that is part of the clip and fades to the page's black. */
+.closing .aside { display: block; width: clamp(280px, 50vw, 460px); height: auto; margin: -20px auto -34px; }
 .lost { border-top: 0; }
 .lost h1 { font-size: clamp(36px, 6vw, 56px); }
 
