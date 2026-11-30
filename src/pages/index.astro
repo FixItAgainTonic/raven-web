@@ -57,10 +57,10 @@ const app = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
 
   <section class="hero">
-    <video class="nero" data-clip muted loop playsinline preload="auto" poster="/nero/idle.jpg" width="720" height="720"
-      aria-label="Raven’s crow, breathing, blinking and tilting his head">
-      <source src="/nero/idle.mp4" type="video/mp4" />
-    </video>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="/nero/idle.jpg" />
+      <img class="nero" src="/nero/idle.webp" alt="Raven’s crow, breathing, blinking and tilting his head" width="720" height="720" fetchpriority="high" />
+    </picture>
     <h1>Your AI agents can use your browser.</h1>
     <p class="sub">All of it, a few sites, or only what you approve.</p>
     <p class="lede">Raven is a browser for the Mac with an MCP server inside. Claude, Codex, Cursor and the rest open tabs, read, click and type in your real browser, signed in as you, while you keep working in it.</p>

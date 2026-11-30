@@ -29,7 +29,7 @@ a:hover { text-decoration-color: currentColor; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 
-.nav, main > section, main > div > section, .foot { max-width: 1040px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.nav, main > section, main > div > section, .foot { max-width: 1180px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
 .nav nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 28px); font-size: 15px; }
@@ -47,22 +47,32 @@ p { margin: 0; text-wrap: pretty; }
 .button.small { padding: 8px 16px; font-size: 14px; }
 
 .hero { text-align: center; padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(56px, 9vw, 104px); }
-/* The clip is drawn on the page's own black; the soft mask hides what is left of the frame's edge. */
-.hero .nero { display: block; width: clamp(240px, 48vw, 440px); height: auto; margin: 0 auto clamp(-28px, -3vw, -6px); -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent); mask-image: radial-gradient(closest-side, #000 86%, transparent); }
+/* The crow's loop is an animated image, not a video: browsers darken a video's blacks, and a dark square showed round him. */
+.hero picture { display: contents; }
+.hero .nero { display: block; width: clamp(240px, 48vw, 440px); height: auto; margin: 0 auto clamp(-28px, -3vw, -6px); -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent); mask-image: radial-gradient(closest-side, #000 80%, transparent); }
 .hero h1 { font-size: clamp(38px, 7vw, 76px); margin: 0 auto; max-width: 15ch; }
 .hero .sub { font: italic clamp(21px, 3vw, 30px)/1.25 var(--serif); color: var(--crimson-2); margin-top: 16px; }
 .hero .lede { max-width: 600px; margin: 20px auto 0; color: var(--text-2); font-size: clamp(17px, 2.2vw, 20px); }
+/* On a wide screen the words come first, on the left, and the crow stands beside them. */
+@media (min-width: 940px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: 24px; align-items: center; text-align: left; padding-top: 24px; }
+  .hero .nero { grid-column: 2; grid-row: 1 / span 4; width: 100%; max-width: 520px; margin: 0; justify-self: end; }
+  .hero h1 { grid-column: 1; margin: 0; align-self: end; max-width: 13ch; font-size: clamp(48px, 5.4vw, 72px); }
+  .hero .sub, .hero .lede, .hero .cta { grid-column: 1; }
+  .hero .lede { margin-left: 0; margin-right: 0; max-width: 520px; }
+  .hero .cta { align-items: flex-start; align-self: start; }
+}
 .cta { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .cta small { color: var(--muted); font-size: 14px; }
 
 /* The four pitches: words on one side, the demo on the other, swapping sides as they go. */
 .pitch { display: grid; gap: clamp(24px, 5vw, 64px); align-items: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(40px, 7vw, 88px); }
 @media (min-width: 860px) {
-  .pitch { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .pitch:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pitch { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .pitch:nth-child(even) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
   .pitch:nth-child(even) .say { order: 2; }
 }
-.pitch h2 { font-size: clamp(30px, 4.2vw, 46px); }
+.pitch h2 { font-size: clamp(30px, 3.4vw, 42px); }
 .pitch .body { color: var(--text-2); font-size: clamp(17px, 1.6vw, 19px); margin-top: 18px; }
 /* The rules an agent follows, as Raven names them. */
 .pitch .levels { margin: 20px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
@@ -71,7 +81,7 @@ p { margin: 0; text-wrap: pretty; }
 .pitch .levels dd { margin: 0; color: var(--text-2); }
 @media (max-width: 420px) { .pitch .levels div { grid-template-columns: 1fr; gap: 2px; } }
 .connect { padding-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(40px, 7vw, 88px); }
-.connect h2 { font-size: clamp(30px, 4.2vw, 46px); }
+.connect h2 { font-size: clamp(30px, 3.4vw, 42px); }
 .connect p { color: var(--text-2); max-width: 680px; margin-top: 16px; }
 .connect pre { margin: 18px 0 0; padding: 16px 18px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .connect code { font: 14px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); white-space: pre; }
