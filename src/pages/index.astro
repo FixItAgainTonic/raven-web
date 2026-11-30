@@ -52,7 +52,10 @@ const app = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
 
   <section class="hero">
-    <img class="nero" src="/nero/hero.svg" alt="Raven’s crow, standing with his eye half shut" width="1000" height="1000" fetchpriority="high" />
+    <video class="nero" data-clip muted loop playsinline preload="auto" poster="/nero/idle.jpg" width="720" height="720"
+      aria-label="Raven’s crow, breathing, blinking and tilting his head">
+      <source src="/nero/idle.mp4" type="video/mp4" />
+    </video>
     <h1>A browser with a <em>darker</em> side.</h1>
     <p class="lede">Raven is a browser for the Mac that keeps your worlds apart, gets out of the page’s way, answers cookie banners for you, and lets your AI assistant take the wheel.</p>
     <div class="cta">

@@ -50,7 +50,8 @@ p { margin: 0; text-wrap: pretty; }
 .hero { text-align: center; padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(56px, 9vw, 104px); }
 .hero { position: relative; }
 .hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, transparent, var(--crimson) 30%, var(--crimson) 70%, transparent); opacity: 0.7; }
-.hero .nero { display: block; width: clamp(220px, 44vw, 400px); height: auto; margin: 0 auto -18px; }
+/* The clip is drawn on the page's own black; the soft mask hides what is left of the frame's edge. */
+.hero .nero { display: block; width: clamp(240px, 48vw, 440px); height: auto; margin: 0 auto -28px; -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent); mask-image: radial-gradient(closest-side, #000 86%, transparent); }
 .hero h1 { font-size: clamp(42px, 8.6vw, 88px); margin-top: 0; }
 .hero h1 em { font-style: italic; color: var(--crimson-2); }
 .hero .lede { max-width: 620px; margin: 22px auto 0; color: var(--text-2); font-size: clamp(17px, 2.2vw, 20px); }
