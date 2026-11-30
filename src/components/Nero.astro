@@ -2,7 +2,7 @@
 // Nero in motion: one of his clips (public/nero/<clip>.mp4, rendered from the 3D model in the raven repository,
 // design/crow/nero3d/hd/motion), drawn on the page's own black so it has no edges. It plays only while it is on
 // screen, and not at all for people who asked for less motion: they get the first frame (src/scripts/site.ts).
-interface Props { clip: 'idle' | 'headtilt' | 'peck' | 'caw' | 'hop'; label: string; class?: string; eager?: boolean; }
+interface Props { clip: 'headtilt' | 'peck' | 'caw' | 'hop'; label: string; class?: string; eager?: boolean; }
 const { clip, label, class: cls, eager = false } = Astro.props;
 ---
 <video class:list={['nero-clip', cls]} data-nero muted loop playsinline preload={eager ? 'auto' : 'none'}
