@@ -92,7 +92,9 @@ p { margin: 0; text-wrap: pretty; }
 .pitch .asks { list-style: none; margin: 22px 0 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--crimson); display: grid; gap: 10px; font: italic 17px/1.4 var(--serif); color: var(--text); }
 .pitch em { color: var(--text); }
 .pitch kbd, .also kbd { font: 13px/1 var(--sans); color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
-.pitch .garnish { display: block; width: clamp(110px, 16vw, 150px); height: auto; margin-bottom: 18px; }
+/* The cookie scene: a square clip, the red disc inside it. The mask keeps the disc and the cookies that spill over
+   its edge, and lets the dark corners go. */
+.pitch .garnish { display: block; width: clamp(180px, 26vw, 260px); height: auto; margin: 0 0 14px -10px; -webkit-mask-image: radial-gradient(circle farthest-corner, #000 77%, transparent 84%); mask-image: radial-gradient(circle farthest-corner, #000 77%, transparent 84%); }
 
 /* The rest, as a plain list in two columns: no cards. */
 .also { padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(32px, 5vw, 56px); }
