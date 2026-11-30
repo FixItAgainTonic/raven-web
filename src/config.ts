@@ -3,6 +3,9 @@
 /** The site's own address. The same one is written inside the app (src/main/site.js in the raven repository). */
 export const SITE = 'https://raven-browser.com';
 
+/** Where to write to us. Shown in the footer of every page. */
+export const EMAIL = 'hi@raven-browser.com';
+
 /** Where the releases are: this repository's GitHub Releases. The app's scripts/release.js puts them there. */
 export const REPO = 'FixItAgainTonic/raven-web';
 

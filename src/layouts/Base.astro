@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, DOWNLOAD_URL, PLATFORMS } from '../config';
+import { SITE, DOWNLOAD_URL, PLATFORMS, EMAIL } from '../config';
 
 interface Props { title: string; description: string; path: string; }
 const { title, description, path } = Astro.props;
@@ -67,6 +67,8 @@ const image = new URL('/og.png', SITE).href;
       <p>Raven, a browser with a darker side.</p>
       <p>
         <a href="/privacy">Privacy</a>
+        <span>·</span>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         <span>·</span>
         The crow is built on a model by Alexei Ostapenko (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>).
       </p>
