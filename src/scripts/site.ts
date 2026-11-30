@@ -54,3 +54,14 @@ if (wanted) {
     }
   });
 }
+
+// The crow's clips play while they are on screen, and stay on their first frame for people who asked for less motion.
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+const clips = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    const clip = target as HTMLVideoElement;
+    if (isIntersecting && !calm.matches) clip.play().catch(() => {});
+    else clip.pause();
+  }
+}, { threshold: 0.25 });
+document.querySelectorAll('video[data-clip]').forEach((clip) => clips.observe(clip));
