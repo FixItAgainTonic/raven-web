@@ -1,4 +1,15 @@
 {
-  "currentRelease": null,
-  "releases": []
+  "currentRelease": "0.2.0",
+  "releases": [
+    {
+      "version": "0.2.0",
+      "updateTo": {
+        "version": "0.2.0",
+        "name": "Raven 0.2.0",
+        "pub_date": "2026-11-30T14:02:56.660Z",
+        "notes": "The first Raven you can download from raven-browser.com.\n\n- **Raven keeps itself up to date.** Once a day it checks for a new version, downloads it in the background and installs it when you quit. Raven ▸ Check for Updates… does it on the spot, and Settings ▸ About has the switch.\n- **Cookies are encrypted on your Mac**, with a key kept in your Keychain. You stay signed in everywhere.\n- **Import from another browser.** File ▸ Import from Another Browser… brings over bookmarks from Chrome, Brave, Edge, Vivaldi, Opera, Firefox and Safari, or from an exported bookmarks file, each profile as its own space. Arc's spaces, pinned tabs and favorites come over as before. Passwords and cookies are never imported.\n- Raven is signed and notarized, so macOS opens it without warnings.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.0/Raven-mac-arm64.zip"
+      }
+    }
+  ]
 }
