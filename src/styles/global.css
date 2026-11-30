@@ -41,20 +41,17 @@ p { margin: 0; text-wrap: pretty; }
 .button {
   display: inline-block; padding: 14px 26px; border-radius: 999px;
   background: var(--crimson); color: #fff; font-weight: 600; text-decoration: none;
-  box-shadow: 0 10px 30px -12px rgba(193, 39, 45, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: background 0.15s, transform 0.15s;
+  transition: background 0.15s;
 }
-.button:hover { background: var(--crimson-2); transform: translateY(-1px); }
-.button.small { padding: 8px 16px; font-size: 14px; box-shadow: none; }
+.button:hover { background: var(--crimson-2); }
+.button.small { padding: 8px 16px; font-size: 14px; }
 
 .hero { text-align: center; padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(56px, 9vw, 104px); }
-.hero { position: relative; }
-.hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, transparent, var(--crimson) 30%, var(--crimson) 70%, transparent); opacity: 0.7; }
 /* The clip is drawn on the page's own black; the soft mask hides what is left of the frame's edge. */
-.hero .nero { display: block; width: clamp(240px, 48vw, 440px); height: auto; margin: 0 auto -28px; -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent); mask-image: radial-gradient(closest-side, #000 86%, transparent); }
-.hero h1 { font-size: clamp(42px, 8.6vw, 88px); margin-top: 0; }
-.hero h1 em { font-style: italic; color: var(--crimson-2); }
-.hero .lede { max-width: 620px; margin: 22px auto 0; color: var(--text-2); font-size: clamp(17px, 2.2vw, 20px); }
+.hero .nero { display: block; width: clamp(240px, 48vw, 440px); height: auto; margin: 0 auto clamp(-28px, -3vw, -6px); -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent); mask-image: radial-gradient(closest-side, #000 86%, transparent); }
+.hero h1 { font-size: clamp(38px, 7vw, 76px); margin: 0 auto; max-width: 15ch; }
+.hero .sub { font: italic clamp(21px, 3vw, 30px)/1.25 var(--serif); color: var(--crimson-2); margin-top: 16px; }
+.hero .lede { max-width: 600px; margin: 20px auto 0; color: var(--text-2); font-size: clamp(17px, 2.2vw, 20px); }
 .cta { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .cta small { color: var(--muted); font-size: 14px; }
 
@@ -65,23 +62,35 @@ p { margin: 0; text-wrap: pretty; }
   .pitch:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .pitch:nth-child(even) .say { order: 2; }
 }
-.kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson-2); }
-.pitch h2 { font-size: clamp(32px, 4.6vw, 52px); margin-top: 12px; }
+.pitch h2 { font-size: clamp(30px, 4.2vw, 46px); }
 .pitch .body { color: var(--text-2); font-size: clamp(17px, 1.6vw, 19px); margin-top: 18px; }
-.pitch ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; color: var(--text-2); font-size: 16px; }
-.pitch li { padding-left: 22px; position: relative; }
-.pitch li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 2px; background: var(--crimson); }
-.pitch kbd, .pitch em { color: var(--text); }
-
-.features { padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(56px, 9vw, 104px); }
-.features h2, .closing h2 { font-size: clamp(30px, 5vw, 46px); }
-.intro p { color: var(--text-2); max-width: 600px; margin-top: 14px; }
+/* The rules an agent follows, as Raven names them. */
+.pitch .levels { margin: 20px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.pitch .levels div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.pitch .levels dt { color: var(--text); font-weight: 600; }
+.pitch .levels dd { margin: 0; color: var(--text-2); }
+@media (max-width: 420px) { .pitch .levels div { grid-template-columns: 1fr; gap: 2px; } }
+.connect { padding-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(40px, 7vw, 88px); }
+.connect h2 { font-size: clamp(30px, 4.2vw, 46px); }
+.connect p { color: var(--text-2); max-width: 680px; margin-top: 16px; }
+.connect pre { margin: 18px 0 0; padding: 16px 18px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.connect code { font: 14px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); white-space: pre; }
+.connect .note { color: var(--muted); font-size: 16px; }
+.pitch .note { color: var(--muted); font-size: 16px; margin-top: 16px; }
+/* What you might say to an assistant: quoted, in the serif, set off by a rule. */
+.pitch .asks { list-style: none; margin: 22px 0 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--crimson); display: grid; gap: 10px; font: italic 17px/1.4 var(--serif); color: var(--text); }
+.pitch em { color: var(--text); }
+.pitch kbd, .also kbd { font: 13px/1 var(--sans); color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
 .pitch .garnish { display: block; width: clamp(110px, 16vw, 150px); height: auto; margin-bottom: 18px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1px; margin-top: 36px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.grid article { background: var(--bg); padding: 26px 24px 28px; }
-.grid h3 { font-size: 22px; }
-.grid p { color: var(--text-2); font-size: 16px; margin-top: 10px; }
-.grid kbd { font: 13px/1 var(--sans); color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
+
+/* The rest, as a plain list in two columns: no cards. */
+.also { padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(32px, 5vw, 56px); }
+.also h2, .home h2, .closing h2 { font-size: clamp(28px, 4vw, 40px); }
+.also dl { margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 26px clamp(28px, 6vw, 72px); }
+.also dt { font: 600 20px/1.2 var(--serif); }
+.also dd { margin: 6px 0 0; color: var(--text-2); font-size: 16px; }
+.home { padding-top: clamp(32px, 5vw, 56px); padding-bottom: clamp(48px, 8vw, 96px); }
+.home p { color: var(--text-2); max-width: 640px; margin-top: 14px; }
 
 .closing { text-align: center; padding-top: clamp(40px, 7vw, 72px); padding-bottom: clamp(64px, 10vw, 120px); border-top: 1px solid var(--line); }
 .closing p { color: var(--text-2); margin-top: 14px; }
@@ -102,5 +111,5 @@ p { margin: 0; text-wrap: pretty; }
 .prose .witness { display: block; width: clamp(150px, 34vw, 240px); height: auto; margin: 0 0 6px -18px; }
 .prose code { font-size: 0.88em; color: var(--text); overflow-wrap: anywhere; }
 
-@media (max-width: 520px) { .nav nav a[href="/#features"] { display: none; } }
+@media (max-width: 560px) { .nav nav a[href^="/#"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }

@@ -46,6 +46,25 @@
 .assistant .pointer { animation-name: a-point; }
 @keyframes a-point { 0%, 8% { transform: translate(24em, 16em); opacity: 0; } 14%, 44% { transform: translate(15em, 6.4em); opacity: 1; } 54%, 60% { transform: translate(5em, 10.6em); } 72%, 90% { transform: translate(20em, 14em); opacity: 1; } 100% { transform: translate(24em, 16em); opacity: 0; } }
 
+/* While an agent works on a page, Raven puts a red glow on it and a Stop button. */
+.assistant .page { animation-name: a-glow; }
+@keyframes a-glow { 0%, 10% { box-shadow: inset 0 0 0 0 transparent; } 16%, 92% { box-shadow: inset 0 0 0 0.16em var(--crimson), inset 0 0 2.4em rgba(193, 39, 45, 0.35); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
+.assistant .stop { position: absolute; top: 1em; right: 1em; padding: 0.3em 1em; border-radius: 99em; background: var(--crimson); color: #fff; font-weight: 600; animation-name: a-stop; }
+@keyframes a-stop { 0%, 12% { opacity: 0; } 18%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 1b. The rules: what agents may do, site by site. One rule changes, to say that you set them. */
+.demo.rules { --t: 7s; }
+.rules .page { padding-top: 1.6em; }
+.rules .h { margin-bottom: 0.5em; }
+.rules .rule { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.62em 0; border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--text); }
+.rules .rule.rest { color: var(--muted); }
+.rules .rule b { position: relative; font-weight: 500; font-size: 0.92em; padding: 0.25em 0.9em; border-radius: 99em; background: #2c2c33; color: var(--text-2); white-space: nowrap; }
+.rules .rule b.ok { background: rgba(88, 170, 120, 0.18); color: #8fd0a8; }
+.rules .rule b.no { background: rgba(193, 39, 45, 0.2); color: #f08a8e; }
+.rules .cycle i { font-style: normal; }
+.rules .cycle .c2 { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: #2c2c33; animation-name: r-swap; }
+@keyframes r-swap { 0%, 45% { opacity: 0; } 52%, 93% { opacity: 1; } 100% { opacity: 0; } }
+
 /* 2. A cookie banner comes up; Raven answers it. */
 .cookies .banner { position: absolute; left: 1.2em; right: 1.2em; bottom: 1.2em; padding: 1.2em 1.4em; background: #f1eee8; color: #26262b; border-radius: 0.8em; box-shadow: 0 1em 3em rgba(0, 0, 0, 0.6); animation-name: c-banner; }
 .cookies .banner p { font-weight: 700; font-size: 1.15em; }
@@ -92,6 +111,8 @@
 @media (prefers-reduced-motion: reduce) {
   .demo * { animation: none !important; }
   .assistant .pointer { transform: translate(20em, 14em); }
+  .assistant .page { box-shadow: inset 0 0 0 0.16em var(--crimson); }
+  .rules .cycle .c2 { display: none; }
   .cookies .banner { display: none; }
   .spaces .space.home, .spaces .account.home { display: none; }
   .fullscreen .side { transform: translateX(-105%); }

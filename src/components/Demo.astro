@@ -2,7 +2,7 @@
 // A drawn Raven window that acts out one thing Raven does (src/styles/demos.css has the acting). Not a screenshot:
 // boxes and lines, so it stays sharp and never flickers. It loops while it is on screen (src/scripts/site.ts adds
 // .playing) and rests on a telling frame for people who asked for less motion.
-interface Props { scene: 'assistant' | 'cookies' | 'spaces' | 'fullscreen'; label: string; }
+interface Props { scene: 'assistant' | 'rules' | 'cookies' | 'spaces' | 'fullscreen'; label: string; }
 const { scene, label } = Astro.props;
 ---
 <figure class:list={['demo', scene]} data-demo role="img" aria-label={label}>
@@ -24,6 +24,26 @@ const { scene, label } = Astro.props;
           <div class="res r2"><b /><span /><u>€ 97</u></div>
           <div class="res r3"><b /><span /><u>€ 112</u></div>
           <div class="pointer"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.4L6.4 14z" /></svg><em>Claude</em></div>
+          <div class="stop">Stop</div>
+        </section>
+      </>
+    )}
+    {scene === 'rules' && (
+      <>
+        <aside class="side">
+          <i class="lights" /><b class="url">Settings</b>
+          <span class="row"><i />General</span>
+          <span class="row"><i />Cookies &amp; Privacy</span>
+          <span class="row on"><i />AI Assistants</span>
+          <span class="row"><i />About</span>
+        </aside>
+        <section class="page">
+          <p class="h">Site rules</p>
+          <div class="rule"><span>github.com</span><b class="ok">Allowed</b></div>
+          <div class="rule"><span>mail.example</span><b class="cycle"><i class="c1">Read Only</i><i class="c2">Ask Always</i></b></div>
+          <div class="rule"><span>shop.example</span><b>Ask First Time</b></div>
+          <div class="rule"><span>bank.example</span><b class="no">Hidden</b></div>
+          <div class="rule rest"><span>Every other site</span><b>Ask First Time</b></div>
         </section>
       </>
     )}

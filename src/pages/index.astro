@@ -4,36 +4,41 @@ import Demo from '../components/Demo.astro';
 import '../styles/demos.css';
 import { DOWNLOAD_URL, REQUIREMENTS, SITE } from '../config';
 
-const title = 'Raven, a noir browser for the Mac';
-const description = 'A browser for the Mac, built on Chromium, that your AI assistant can drive: sealed spaces with their own logins, cookie banners answered for you, and pages that take the whole window.';
+const title = 'Raven: the Mac browser your AI agents can use';
+const description = 'Raven is a browser for the Mac with an MCP server inside. Claude, Codex, Cursor and other agents work in your real browser, signed in as you: all of it, a few sites, or read-only. You decide.';
 
-// The four things Raven is for, each with its demo (src/components/Demo.astro).
+// What an agent may do on a site: the five rules Raven has (src/main/mcp/sites.js in the app), in its own words.
+const rules = [
+  ['Allowed', 'It reads, clicks and types.'],
+  ['Read Only', 'It can look, scroll and take screenshots. It can’t click or type.'],
+  ['Ask First Time', 'It can look. The first time it wants to act there, Raven asks you.'],
+  ['Ask Always', 'Raven asks you before every click and every keystroke.'],
+  ['Hidden', 'The site’s tabs don’t exist for it: not listed, not opened, not read.'],
+];
+
+// The rest of the browser, each with its demo (src/components/Demo.astro). One heading, one paragraph, one line.
 const pitches = [
-  { scene: 'assistant', kicker: 'For AI assistants', title: 'Your assistant can drive.',
-    body: 'Raven has an MCP server built in. Claude, Codex, Cursor or any MCP client can open tabs, read pages, click and type in your real browser, with your logins, in the background while you keep working.',
-    points: ['Nothing to install: no extension, no debugging port.', 'You say which sites it may use, read only, or must ask about first.', 'Its tabs are its own. Yours stay where you left them.'],
-    label: 'An assistant opens a tab in Raven, types a search, clicks, and reads the results' },
-  { scene: 'cookies', kicker: 'Cookie banners', title: 'Asked once. Answered forever.',
-    body: 'The crow asks you one question, the first time: do you like cookies? <em>Yum</em>, <em>Yuck</em>, or <em>I’ll decide</em>. After that Raven answers the banners itself, on every site.',
-    points: ['Reject means reject: where there is no button for it, Raven switches off everything it can.', 'One site you want to treat differently? Right-click the page.'],
-    label: 'A cookie banner slides up over a page; Raven rejects it and the page is clear again' },
-  { scene: 'spaces', kicker: 'Sealed spaces', title: 'Work doesn’t know about Personal.',
-    body: 'Each space has its own tabs, favorites, folders and its own cookie jar. Be signed in to the same site with two accounts at once, and neither ever sees the other.',
-    points: ['<kbd>⌃1…9</kbd>, or a two-finger swipe on the sidebar, to change world.', 'Its own icon and colour, so you always know where you are.'],
+  { scene: 'spaces', title: 'Work doesn’t know about Personal.',
+    body: 'Each space has its own tabs, favorites and folders, and its own cookies. Sign in to the same site with two accounts, one per space, and they never mix. An agent works in the space you send it to, with that space’s logins and no others.',
+    note: 'Switch with <kbd>⌃1</kbd> to <kbd>⌃9</kbd>, or a two-finger swipe on the sidebar.',
     label: 'The sidebar swipes from the Work space to the Personal space; the same mail site shows a different account' },
-  { scene: 'fullscreen', kicker: 'Full-bleed browsing', title: 'All page. No browser.',
-    body: '<kbd>⌘S</kbd> and the sidebar is gone: the page takes the whole window. Your tabs and folders are still one gesture away.',
-    points: ['Rest the cursor on the left edge and the sidebar slides back over the page.', '<kbd>⌥⌘↑</kbd> <kbd>⌥⌘↓</kbd> walk through tabs and folders without showing anything.', '<kbd>⌘T</kbd> finds any tab, in any space.'],
+  { scene: 'cookies', title: 'Raven answers the cookie banners.',
+    body: 'On first launch the crow asks whether you like cookies: <em>Yum</em>, <em>Yuck</em> or <em>I’ll decide</em>. From then on Raven clicks through the banners for you, and for your agents. If a site hides the reject button, it switches off every option it can find.',
+    note: 'To treat one site differently, right-click the page.',
+    label: 'A cookie banner slides up over a page; Raven rejects it and the page is clear again' },
+  { scene: 'fullscreen', title: 'The page gets the whole window.',
+    body: '<kbd>⌘S</kbd> hides the sidebar, and nothing of the browser is left on screen. Move the cursor to the left edge and your tabs and folders slide back over the page.',
+    note: '<kbd>⌥⌘↑</kbd> and <kbd>⌥⌘↓</kbd> step through your tabs without opening it.',
     label: 'The sidebar slides away and the page fills the window; the cursor touches the left edge and the tabs slide back' },
-] as const;
+];
 
-const features = [
-  { title: 'Peek', body: 'A link in a pinned tab that leads somewhere else opens floating over the page. Read it and close it, or keep it as a tab with <kbd>⌘O</kbd>.' },
-  { title: 'One bar for everything', body: '<kbd>⌘T</kbd> searches the web, your open tabs in every space, your history and the archive.' },
-  { title: 'Tabs that tidy themselves', body: 'Pin what you keep. Everything else archives itself after twelve hours, and stays one search away.' },
-  { title: 'Your Chrome extensions', body: 'Install from the Chrome Web Store as you would in Chrome. 1Password, uBlock Origin and the rest sit under the address bar.' },
-  { title: 'Bring your browser with you', body: 'Coming from Arc? On first launch Raven offers to bring over your spaces, folders, pinned tabs, favorites and extensions.' },
-  { title: 'Chromium underneath', body: 'The same engine as Chrome, so sites work. Cookies are encrypted on your Mac, and Raven keeps itself up to date.' },
+const also = [
+  { title: 'Peek', body: 'A link in a pinned tab that goes to another site opens in a small window over the page. Close it, or keep it as a tab with <kbd>⌘O</kbd>.' },
+  { title: 'One search bar', body: '<kbd>⌘T</kbd> searches the web, your open tabs in every space, your history and the archive.' },
+  { title: 'Tabs that archive themselves', body: 'Tabs you don’t pin are archived after twelve hours. You can make that longer, or turn it off.' },
+  { title: 'Chrome extensions', body: 'They install from the Chrome Web Store, as they do in Chrome.' },
+  { title: 'Import from Arc', body: 'On first launch Raven offers to bring over your spaces, folders, pinned tabs, favorites and extensions.' },
+  { title: 'Chromium', body: 'Sites work as they do in Chrome. Raven updates itself, and encrypts its cookies on your Mac.' },
 ];
 
 const app = {
@@ -56,12 +61,48 @@ const app = {
       aria-label="Raven’s crow, breathing, blinking and tilting his head">
       <source src="/nero/idle.mp4" type="video/mp4" />
     </video>
-    <h1>A browser with a <em>darker</em> side.</h1>
-    <p class="lede">Raven is a browser for the Mac that keeps your worlds apart, gets out of the page’s way, answers cookie banners for you, and lets your AI assistant take the wheel.</p>
+    <h1>Your AI agents can use your browser.</h1>
+    <p class="sub">All of it, a few sites, or only what you approve.</p>
+    <p class="lede">Raven is a browser for the Mac with an MCP server inside. Claude, Codex, Cursor and the rest open tabs, read, click and type in your real browser, signed in as you, while you keep working in it.</p>
     <div class="cta">
       <a class="button" href={`${DOWNLOAD_URL}?from=hero`}>Download Raven for Mac</a>
       <small>{REQUIREMENTS}</small>
     </div>
+  </section>
+
+  <section class="pitch lead" id="agents">
+    <div class="say">
+      <h2>Your real browser, not a blank one.</h2>
+      <p class="body">Most agents get a fresh browser with nothing signed in, or a debugging port that hands over everything. In Raven an agent opens its own tabs next to yours, in the space you choose, with the logins that space already has. It works in the background; your page stays yours.</p>
+      <ul class="asks" aria-label="Things you can ask an agent to do">
+        <li>“Find the cheapest flight to Lisbon on the 12th and stop at the payment page.”</li>
+        <li>“Download last month’s invoices from these three sites.”</li>
+        <li>“Read the open pull request and tell me what changed.”</li>
+      </ul>
+      <p class="note">A page an agent is working on glows red and has a Stop button.</p>
+    </div>
+    <Demo scene="assistant" label="An agent opens its own tab in Raven, types a search, clicks, and reads the results; the page glows red and shows a Stop button" />
+  </section>
+
+  <section class="pitch">
+    <div class="say">
+      <h2>You decide how much.</h2>
+      <p class="body">Each agent needs your OK the first time it connects. After that, every site follows a rule you set, from the page’s right-click menu or in Settings:</p>
+      <dl class="levels">
+        {rules.map(([name, what]) => (
+          <div><dt>{name}</dt><dd>{what}</dd></div>
+        ))}
+      </dl>
+      <p class="note">Sign-ins, two-factor codes and payments go back to you: the tab says what it needs and the agent waits. Agents never get your clipboard, and credentials are blanked out of the network logs they can read.</p>
+    </div>
+    <Demo scene="rules" label="Raven’s list of site rules for agents: one site allowed, one read only, one that asks first, one hidden" />
+  </section>
+
+  <section class="connect">
+    <h2>Connected in one click.</h2>
+    <p>Settings ▸ AI Assistants finds Claude Code, Claude for desktop, Codex, Cursor, VS Code, Windsurf, Gemini CLI and LM Studio on your Mac and adds Raven to each. For any other MCP client it is one command:</p>
+    <pre><code>claude mcp add -s user raven -- /Applications/Raven.app/Contents/Resources/raven-mcp</code></pre>
+    <p class="note">Nothing listens on the network. An agent on another machine reaches Raven through ssh.</p>
   </section>
 
   <div id="features">
@@ -69,35 +110,36 @@ const app = {
       <section class="pitch">
         <div class="say">
           {p.scene === 'cookies' && <img class="garnish" src="/nero/cookies.svg" alt="The crow eyes a heap of cookies with suspicion" width="960" height="940" loading="lazy" />}
-          <p class="kicker">{p.kicker}</p>
           <h2>{p.title}</h2>
           <p class="body" set:html={p.body} />
-          <ul>{p.points.map((point) => <li set:html={point} />)}</ul>
+          <p class="note" set:html={p.note} />
         </div>
-        <Demo scene={p.scene} label={p.label} />
+        <Demo scene={p.scene as 'cookies' | 'spaces' | 'fullscreen'} label={p.label} />
       </section>
     ))}
   </div>
 
-  <section class="features">
-    <div class="intro">
-      <h2>And the rest of a good browser</h2>
-      <p>The things you would expect, done quietly.</p>
-    </div>
-    <div class="grid">
-      {features.map((f) => (
-        <article>
-          <h3>{f.title}</h3>
-          <p set:html={f.body} />
-        </article>
+  <section class="also">
+    <h2>Also in Raven</h2>
+    <dl>
+      {also.map((f) => (
+        <div>
+          <dt>{f.title}</dt>
+          <dd set:html={f.body} />
+        </div>
       ))}
-    </div>
+    </dl>
+  </section>
+
+  <section class="home">
+    <h2>What Raven sends home</h2>
+    <p>One request a day, to ask whether there is a new version. It says which version of Raven is asking and nothing else. There is no account and there are no usage statistics. What your agents do in Raven stays between them and your Mac. <a href="/privacy">The privacy page</a> has the rest.</p>
   </section>
 
   <section class="closing">
     <img class="aside" src="/nero/shoulder.svg" alt="The crow seen from behind, looking back at you over his shoulder" width="1000" height="1000" loading="lazy" />
     <h2>He’s waiting.</h2>
-    <p>No account, nothing to set up.</p>
+    <p>Download it, drag it to Applications, connect your agent.</p>
     <div class="cta">
       <a class="button" href={`${DOWNLOAD_URL}?from=closing`}>Download Raven for Mac</a>
       <small>{REQUIREMENTS}</small>
