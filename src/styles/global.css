@@ -74,9 +74,8 @@ p { margin: 0; text-wrap: pretty; }
 
 .features { padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(56px, 9vw, 104px); }
 .features h2, .closing h2 { font-size: clamp(30px, 5vw, 46px); }
-.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .intro p { color: var(--text-2); max-width: 600px; margin-top: 14px; }
-.intro .aside { width: clamp(96px, 18vw, 150px); height: auto; flex: none; }
+.pitch .garnish { display: block; width: clamp(110px, 16vw, 150px); height: auto; margin-bottom: 18px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1px; margin-top: 36px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .grid article { background: var(--bg); padding: 26px 24px 28px; }
 .grid h3 { font-size: 22px; }
