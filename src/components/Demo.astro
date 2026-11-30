@@ -1,0 +1,93 @@
+---
+// A drawn Raven window that acts out one thing Raven does (src/styles/demos.css has the acting). Not a screenshot:
+// boxes and lines, so it stays sharp and never flickers. It loops while it is on screen (src/scripts/site.ts adds
+// .playing) and rests on a telling frame for people who asked for less motion.
+interface Props { scene: 'assistant' | 'cookies' | 'spaces' | 'fullscreen'; label: string; }
+const { scene, label } = Astro.props;
+---
+<figure class:list={['demo', scene]} data-demo role="img" aria-label={label}>
+  <div class="win" aria-hidden="true">
+    {scene === 'assistant' && (
+      <>
+        <aside class="side">
+          <i class="lights" /><b class="url">flights.example</b>
+          <span class="row"><i />Inbox</span>
+          <span class="row"><i />Quarterly plan</span>
+          <span class="row"><i />Design review</span>
+          <span class="row new on"><i />Flights to Lisbon<em>Claude</em></span>
+        </aside>
+        <section class="page">
+          <p class="h">Find a flight</p>
+          <div class="field"><span class="typed">Milan → Lisbon, 12 May</span></div>
+          <div class="btn">Search</div>
+          <div class="res r1"><b /><span /><u>€ 84</u></div>
+          <div class="res r2"><b /><span /><u>€ 97</u></div>
+          <div class="res r3"><b /><span /><u>€ 112</u></div>
+          <div class="pointer"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.4L6.4 14z" /></svg><em>Claude</em></div>
+        </section>
+      </>
+    )}
+    {scene === 'cookies' && (
+      <>
+        <aside class="side">
+          <i class="lights" /><b class="url">news.example</b>
+          <span class="row on"><i />Morning paper</span>
+          <span class="row"><i />Recipes</span>
+          <span class="row"><i />Weather</span>
+        </aside>
+        <section class="page">
+          <p class="h">The morning paper</p>
+          <div class="lines"><span /><span /><span /><span /><span /></div>
+          <div class="banner">
+            <p>We value your privacy</p>
+            <span>We and our 847 partners use cookies to…</span>
+            <div><b class="reject">Reject all</b><b>Accept all</b></div>
+          </div>
+          <div class="toast"><img src="/icon.png" alt="" width="28" height="28" />Cookies rejected</div>
+        </section>
+      </>
+    )}
+    {scene === 'spaces' && (
+      <>
+        <aside class="side">
+          <i class="lights" /><b class="url">mail.example</b>
+          <div class="space work">
+            <span class="name"><i />Work</span>
+            <span class="row on"><i />Mail</span>
+            <span class="row"><i />Roadmap</span>
+            <span class="row"><i />Standup notes</span>
+          </div>
+          <div class="space home">
+            <span class="name"><i />Personal</span>
+            <span class="row on"><i />Mail</span>
+            <span class="row"><i />Holiday ideas</span>
+            <span class="row"><i />Bank</span>
+          </div>
+        </aside>
+        <section class="page">
+          <div class="account work"><b>A</b><span>anna@company.example<small>Signed in · Work</small></span></div>
+          <div class="account home"><b>A</b><span>anna.b@home.example<small>Signed in · Personal</small></span></div>
+          <div class="lines"><span /><span /><span /><span /></div>
+        </section>
+      </>
+    )}
+    {scene === 'fullscreen' && (
+      <>
+        <aside class="side">
+          <i class="lights" /><b class="url">atlas.example</b>
+          <span class="row on"><i />Atlas of birds</span>
+          <span class="row"><i />Field notes</span>
+          <span class="row folder"><i />Reading</span>
+          <span class="row in"><i />Corvids</span>
+          <span class="row in"><i />Migration maps</span>
+        </aside>
+        <section class="page">
+          <div class="photo" />
+          <p class="h">Atlas of birds</p>
+          <div class="lines"><span /><span /><span /></div>
+          <div class="pointer"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.4L6.4 14z" /></svg></div>
+        </section>
+      </>
+    )}
+  </div>
+</figure>

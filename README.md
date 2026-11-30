@@ -12,10 +12,10 @@ npm run build
 ## What is where
 
 - `src/pages/index.astro`, `privacy.astro`, `404.astro`: the pages, in English. The copy is in the pages themselves.
-- `src/components/Nero.astro` and `public/nero/`: Nero's clips and stills. They come from the app's repository
-  (`design/crow/nero3d/hd/`): the clips are the 1440 px masters scaled to 720 (`ffmpeg -vf scale=720:-2 -crf 26`), the
-  stills are the SVGs without their background rectangle. The clips are drawn on `#0c0c0e`, the page's own black, so
-  the page behind them must stay that colour.
+- `src/components/Demo.astro` and `src/styles/demos.css`: the four animated demos, a Raven window drawn in HTML and
+  acted out with CSS keyframes (no video: the rendered clips of the crow flickered). They play only while on screen.
+- `public/nero/`: the crow's stills and the animated cookie scene, SVGs from the app's repository
+  (`design/crow/nero3d/hd/`) without their background rectangle. The site calls him "the crow", never by name.
 - `src/config.ts`: the site's address and where the releases are.
 - `src/pages/download.ts`: `/download` counts the download and sends the browser to the latest release's `Raven.dmg`.
 - `src/pages/updates/mac-arm64.json.ts`: the update feed every installed Raven asks once a day. It serves

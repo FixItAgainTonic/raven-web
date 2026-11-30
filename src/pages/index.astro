@@ -1,21 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nero from '../components/Nero.astro';
+import Demo from '../components/Demo.astro';
+import '../styles/demos.css';
 import { DOWNLOAD_URL, REQUIREMENTS, SITE } from '../config';
 
 const title = 'Raven, a noir browser for the Mac';
-const description = 'An Arc-style browser built on Chromium: a vertical sidebar, spaces with their own logins, Peek, cookie banners answered for you, Chrome extensions, and AI assistants that can drive it.';
+const description = 'A browser for the Mac, built on Chromium, that your AI assistant can drive: sealed spaces with their own logins, cookie banners answered for you, and pages that take the whole window.';
+
+// The four things Raven is for, each with its demo (src/components/Demo.astro).
+const pitches = [
+  { scene: 'assistant', kicker: 'For AI assistants', title: 'Your assistant can drive.',
+    body: 'Raven has an MCP server built in. Claude, Codex, Cursor or any MCP client can open tabs, read pages, click and type in your real browser, with your logins, in the background while you keep working.',
+    points: ['Nothing to install: no extension, no debugging port.', 'You say which sites it may use, read only, or must ask about first.', 'Its tabs are its own. Yours stay where you left them.'],
+    label: 'An assistant opens a tab in Raven, types a search, clicks, and reads the results' },
+  { scene: 'cookies', kicker: 'Cookie banners', title: 'Asked once. Answered forever.',
+    body: 'The crow asks you one question, the first time: do you like cookies? <em>Yum</em>, <em>Yuck</em>, or <em>I’ll decide</em>. After that Raven answers the banners itself, on every site.',
+    points: ['Reject means reject: where there is no button for it, Raven switches off everything it can.', 'One site you want to treat differently? Right-click the page.'],
+    label: 'A cookie banner slides up over a page; Raven rejects it and the page is clear again' },
+  { scene: 'spaces', kicker: 'Sealed spaces', title: 'Work doesn’t know about Personal.',
+    body: 'Each space has its own tabs, favorites, folders and its own cookie jar. Be signed in to the same site with two accounts at once, and neither ever sees the other.',
+    points: ['<kbd>⌃1…9</kbd>, or a two-finger swipe on the sidebar, to change world.', 'Its own icon and colour, so you always know where you are.'],
+    label: 'The sidebar swipes from the Work space to the Personal space; the same mail site shows a different account' },
+  { scene: 'fullscreen', kicker: 'Full-bleed browsing', title: 'All page. No browser.',
+    body: '<kbd>⌘S</kbd> and the sidebar is gone: the page takes the whole window. Your tabs and folders are still one gesture away.',
+    points: ['Rest the cursor on the left edge and the sidebar slides back over the page.', '<kbd>⌥⌘↑</kbd> <kbd>⌥⌘↓</kbd> walk through tabs and folders without showing anything.', '<kbd>⌘T</kbd> finds any tab, in any space.'],
+    label: 'The sidebar slides away and the page fills the window; the cursor touches the left edge and the tabs slide back' },
+] as const;
 
 const features = [
-  { title: 'A sidebar, not a tab strip', body: 'Favorites, pinned tabs, nested folders and today’s tabs live down the side. <kbd>⌘S</kbd> hides it and the page fills the window; rest the cursor on the left edge and it slides back.' },
-  { title: 'Spaces with their own logins', body: 'Work stays signed in to your work accounts, Personal to your own. Each space has its icon, colour, favorites and cookie jar. <kbd>⌃1…9</kbd> or a two-finger swipe to switch.' },
-  { title: 'Peek', body: 'A link in a pinned tab that leads somewhere else opens in a window floating over the page. Read it and close it, or keep it as a tab with <kbd>⌘O</kbd>.' },
-  { title: 'One bar for everything', body: '<kbd>⌘T</kbd> searches the web, your open tabs in every space, your history and the archive. Tabs you leave alone archive themselves after twelve hours.' },
-  { title: 'Cookie banners, answered', body: 'Nero asks you once whether you like cookies. <em>Yum</em> accepts every banner, <em>Yuck</em> rejects them. You never see one again.', art: 'cookies' },
+  { title: 'Peek', body: 'A link in a pinned tab that leads somewhere else opens floating over the page. Read it and close it, or keep it as a tab with <kbd>⌘O</kbd>.' },
+  { title: 'One bar for everything', body: '<kbd>⌘T</kbd> searches the web, your open tabs in every space, your history and the archive.' },
+  { title: 'Tabs that tidy themselves', body: 'Pin what you keep. Everything else archives itself after twelve hours, and stays one search away.' },
   { title: 'Your Chrome extensions', body: 'Install from the Chrome Web Store as you would in Chrome. 1Password, uBlock Origin and the rest sit under the address bar.' },
-  { title: 'Built for AI assistants', body: 'Raven has an MCP server inside. Claude, Codex or Cursor can open tabs, read pages, click and type in your real browser, in the background while you work. You decide which sites they may touch.', art: 'peck' },
-  { title: 'Coming from Arc?', body: 'On first launch Raven offers to bring over your spaces, folders, pinned tabs, favorites and extensions. Arc itself is left as it is.' },
-  { title: 'Chromium underneath', body: 'The same engine as Chrome, so sites work. Trackpad swipes go back and forward, passwords come from your password manager, and Raven keeps itself up to date.' },
+  { title: 'Bring your browser with you', body: 'Coming from Arc? On first launch Raven offers to bring over your spaces, folders, pinned tabs, favorites and extensions.' },
+  { title: 'Chromium underneath', body: 'The same engine as Chrome, so sites work. Cookies are encrypted on your Mac, and Raven keeps itself up to date.' },
 ];
 
 const app = {
@@ -34,40 +52,50 @@ const app = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
 
   <section class="hero">
-    <img class="nero" src="/nero/hero.svg" alt="Nero, Raven’s crow, standing with his eye half shut" width="1000" height="1000" fetchpriority="high" />
+    <img class="nero" src="/nero/hero.svg" alt="Raven’s crow, standing with his eye half shut" width="1000" height="1000" fetchpriority="high" />
     <h1>A browser with a <em>darker</em> side.</h1>
-    <p class="lede">Raven is an Arc-style browser for the Mac, built on Chromium: a quiet sidebar, spaces that keep your logins apart, and a crow called Nero who eats cookie banners.</p>
+    <p class="lede">Raven is a browser for the Mac that keeps your worlds apart, gets out of the page’s way, answers cookie banners for you, and lets your AI assistant take the wheel.</p>
     <div class="cta">
       <a class="button" href={`${DOWNLOAD_URL}?from=hero`}>Download Raven for Mac</a>
       <small>{REQUIREMENTS}</small>
     </div>
   </section>
 
-  <section class="features" id="features">
+  <div id="features">
+    {pitches.map((p) => (
+      <section class="pitch">
+        <div class="say">
+          <p class="kicker">{p.kicker}</p>
+          <h2>{p.title}</h2>
+          <p class="body" set:html={p.body} />
+          <ul>{p.points.map((point) => <li set:html={point} />)}</ul>
+        </div>
+        <Demo scene={p.scene} label={p.label} />
+      </section>
+    ))}
+  </div>
+
+  <section class="features">
     <div class="intro">
       <div>
-        <h2>What’s inside</h2>
-        <p>Everything you would miss from Arc, and a few things it never had.</p>
+        <h2>And the rest of a good browser</h2>
+        <p>The things you would expect, done quietly.</p>
       </div>
-      <Nero clip="headtilt" class="aside" label="Nero tilts his head" />
+      <img class="aside" src="/nero/cookies.svg" alt="The crow eyes a heap of cookies with suspicion" width="960" height="940" loading="lazy" />
     </div>
     <div class="grid">
       {features.map((f) => (
-        <article class:list={{ wide: f.art }}>
-          <div>
-            <h3>{f.title}</h3>
-            <p set:html={f.body} />
-          </div>
-          {f.art === 'cookies' && <img class="art" src="/nero/cookies.svg" alt="Nero eyes a heap of cookies with suspicion" width="960" height="940" loading="lazy" />}
-          {f.art === 'peck' && <Nero clip="peck" class="art" label="Nero pecks at the ground" />}
+        <article>
+          <h3>{f.title}</h3>
+          <p set:html={f.body} />
         </article>
       ))}
     </div>
   </section>
 
   <section class="closing">
-    <Nero clip="caw" class="aside" label="Nero caws" />
-    <h2>Nero is waiting.</h2>
+    <img class="aside" src="/nero/front.svg" alt="The crow, facing you" width="1000" height="1000" loading="lazy" />
+    <h2>He’s waiting.</h2>
     <p>No account, nothing to set up.</p>
     <div class="cta">
       <a class="button" href={`${DOWNLOAD_URL}?from=closing`}>Download Raven for Mac</a>

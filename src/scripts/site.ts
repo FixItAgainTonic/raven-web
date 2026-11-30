@@ -9,21 +9,8 @@ document.addEventListener('click', (e) => {
   track('Download click', { from: new URL(a.href).searchParams.get('from') ?? 'link' });
 });
 
-// Nero's clips (src/components/Nero.astro) play while they are on screen and rest when they aren't. Asked for less
-// motion, they stay on their first frame. Pointing at a download button next to one starts it over: he noticed.
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-const clips = [...document.querySelectorAll<HTMLVideoElement>('video[data-nero]')];
-const watch = new IntersectionObserver((entries) => {
-  for (const { target, isIntersecting } of entries) {
-    const clip = target as HTMLVideoElement;
-    if (isIntersecting && !calm.matches) clip.play().catch(() => {});
-    else clip.pause();
-  }
-}, { threshold: 0.25 });
-clips.forEach((clip) => watch.observe(clip));
-calm.addEventListener('change', () => clips.forEach((clip) => { watch.unobserve(clip); watch.observe(clip); }));
-
-for (const button of document.querySelectorAll<HTMLAnchorElement>('section a.button')) {
-  const clip = button.closest('section')?.querySelector<HTMLVideoElement>('video[data-nero]');
-  if (clip) button.addEventListener('pointerenter', () => { if (!calm.matches) { clip.currentTime = 0; clip.play().catch(() => {}); } });
-}
+// The demos (src/components/Demo.astro) act only while they are on screen: .playing lets their animations run.
+const stage = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) target.classList.toggle('playing', isIntersecting);
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-demo]').forEach((demo) => stage.observe(demo));
