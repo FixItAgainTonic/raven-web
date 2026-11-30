@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { SITE, DOWNLOAD_URL } from '../config';
+
+interface Props { title: string; description: string; path: string; }
+const { title, description, path } = Astro.props;
+const canonical = new URL(path, SITE).href;
+const image = new URL('/og.png', SITE).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0c0c0e" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Raven" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="/"><img src="/icon.png" alt="" width="28" height="28" />Raven</a>
+      <nav>
+        <a href="/#features">Features</a>
+        <a href="/privacy">Privacy</a>
+        <a class="button small" href={`${DOWNLOAD_URL}?from=nav`}>Download</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <p>Raven, a noir browser for the Mac.</p>
+      <p>
+        <a href="/privacy">Privacy</a>
+        <span>·</span>
+        Nero the crow is built on a model by Alexei Ostapenko (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>).
+      </p>
+    </footer>
+    <script>import '../scripts/site.ts';</script>
+  </body>
+</html>

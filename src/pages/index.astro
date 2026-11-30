@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Nero from '../components/Nero.astro';
+import { DOWNLOAD_URL, REQUIREMENTS, SITE } from '../config';
+
+const title = 'Raven, a noir browser for the Mac';
+const description = 'An Arc-style browser built on Chromium: a vertical sidebar, spaces with their own logins, Peek, cookie banners answered for you, Chrome extensions, and AI assistants that can drive it.';
+
+const features = [
+  { title: 'A sidebar, not a tab strip', body: 'Favorites, pinned tabs, nested folders and today’s tabs live down the side. <kbd>⌘S</kbd> hides it and the page fills the window; rest the cursor on the left edge and it slides back.' },
+  { title: 'Spaces with their own logins', body: 'Work stays signed in to your work accounts, Personal to your own. Each space has its icon, colour, favorites and cookie jar. <kbd>⌃1…9</kbd> or a two-finger swipe to switch.' },
+  { title: 'Peek', body: 'A link in a pinned tab that leads somewhere else opens in a window floating over the page. Read it and close it, or keep it as a tab with <kbd>⌘O</kbd>.' },
+  { title: 'One bar for everything', body: '<kbd>⌘T</kbd> searches the web, your open tabs in every space, your history and the archive. Tabs you leave alone archive themselves after twelve hours.' },
+  { title: 'Cookie banners, answered', body: 'Nero asks you once whether you like cookies. <em>Yum</em> accepts every banner, <em>Yuck</em> rejects them. You never see one again.', art: 'cookies' },
+  { title: 'Your Chrome extensions', body: 'Install from the Chrome Web Store as you would in Chrome. 1Password, uBlock Origin and the rest sit under the address bar.' },
+  { title: 'Built for AI assistants', body: 'Raven has an MCP server inside. Claude, Codex or Cursor can open tabs, read pages, click and type in your real browser, in the background while you work. You decide which sites they may touch.', art: 'peck' },
+  { title: 'Coming from Arc?', body: 'On first launch Raven offers to bring over your spaces, folders, pinned tabs, favorites and extensions. Arc itself is left as it is.' },
+  { title: 'Chromium underneath', body: 'The same engine as Chrome, so sites work. Trackpad swipes go back and forward, passwords come from your password manager, and Raven keeps itself up to date.' },
+];
+
+const app = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Raven',
+  applicationCategory: 'BrowserApplication',
+  operatingSystem: 'macOS 13 or later',
+  description,
+  url: SITE,
+  image: `${SITE}/icon.png`,
+  downloadUrl: `${SITE}${DOWNLOAD_URL}`,
+};
+---
+<Base title={title} description={description} path="/">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(app)} />
+
+  <section class="hero">
+    <Nero clip="idle" class="nero" label="Nero, Raven’s crow, breathing, blinking and tilting his head" eager />
+    <h1>A browser with a <em>darker</em> side.</h1>
+    <p class="lede">Raven is an Arc-style browser for the Mac, built on Chromium: a quiet sidebar, spaces that keep your logins apart, and a crow called Nero who eats cookie banners.</p>
+    <div class="cta">
+      <a class="button" href={`${DOWNLOAD_URL}?from=hero`}>Download Raven for Mac</a>
+      <small>{REQUIREMENTS}</small>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="intro">
+      <div>
+        <h2>What’s inside</h2>
+        <p>Everything you would miss from Arc, and a few things it never had.</p>
+      </div>
+      <Nero clip="headtilt" class="aside" label="Nero tilts his head" />
+    </div>
+    <div class="grid">
+      {features.map((f) => (
+        <article class:list={{ wide: f.art }}>
+          <div>
+            <h3>{f.title}</h3>
+            <p set:html={f.body} />
+          </div>
+          {f.art === 'cookies' && <img class="art" src="/nero/cookies.svg" alt="Nero eyes a heap of cookies with suspicion" width="960" height="940" loading="lazy" />}
+          {f.art === 'peck' && <Nero clip="peck" class="art" label="Nero pecks at the ground" />}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="closing">
+    <Nero clip="caw" class="aside" label="Nero caws" />
+    <h2>Nero is waiting.</h2>
+    <p>No account, nothing to set up.</p>
+    <div class="cta">
+      <a class="button" href={`${DOWNLOAD_URL}?from=closing`}>Download Raven for Mac</a>
+      <small>{REQUIREMENTS}</small>
+    </div>
+  </section>
+</Base>

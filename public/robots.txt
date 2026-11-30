@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /download
+Disallow: /updates/
+Sitemap: https://ravenbrowser.app/sitemap-index.xml

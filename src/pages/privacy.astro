@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Privacy · Raven" description="What Raven and this site know about you: very little, and here is all of it." path="/privacy">
+  <section class="prose">
+    <img class="witness" src="/nero/suspicious.svg" alt="Nero, looking suspicious" width="1000" height="800" />
+    <h1>Privacy</h1>
+    <p class="updated">Last updated 30 November 2026</p>
+
+    <h2>The browser</h2>
+    <p>Raven has no account and sends no statistics about what you do. Your tabs, history, spaces and settings stay on your Mac, in <code>~/Library/Application Support/Raven</code>.</p>
+    <p>Raven talks to the outside on its own in these cases only:</p>
+    <ul>
+      <li><strong>Updates.</strong> Once a day Raven asks this site whether a new version is out. The request says which version of Raven is asking and nothing else. We count those requests by version, to know how many copies are in use. Like any request on the internet it arrives from an IP address; we don’t store it with the count. You can turn the daily check off in Settings › About.</li>
+      <li><strong>Extensions.</strong> If you install extensions, Raven fetches them and their updates from the Chrome Web Store, as Chrome does. Google sees those requests.</li>
+      <li><strong>Search.</strong> What you type in the bar and send goes to the search engine you chose in Settings.</li>
+    </ul>
+    <p>The sites you visit see what any browser shows them. Raven presents itself as Chrome on a Mac.</p>
+    <p>AI assistants can use Raven only on your Mac, through a private local connection, and only after you allow each one. Nothing about that passes through us.</p>
+
+    <h2>This site</h2>
+    <p>This site sets no cookies and stores nothing in your browser. It counts visits with Vercel Web Analytics, which tells visitors apart by a hash that changes every day and can’t be traced back to you. It counts downloads the same way: how many, and from which button.</p>
+    <p>The site is hosted by Vercel, and the downloads by GitHub. Both see your IP address when you use them, as every web server does.</p>
+  </section>
+</Base>
