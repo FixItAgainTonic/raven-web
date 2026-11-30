@@ -33,3 +33,6 @@ to `src/updates/mac-arm64.json`. The push redeploys the site. The app's `docs/UP
 
 `Download` (server, a browser following a link to `/download`), `Download click` (the page's own buttons),
 `Update check` (the app's daily check, with its version).
+`Platform request` (the “Other systems?” dialog, one event per system ticked, with `platform`: `windows`, `linux`,
+`mac-intel`, `iphone`, `ipad`, `android`). To see which system is asked for most, break that event down by `platform`
+in Vercel ▸ raven-web ▸ Analytics ▸ Events.

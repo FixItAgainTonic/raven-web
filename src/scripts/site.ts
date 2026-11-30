@@ -14,3 +14,43 @@ const stage = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) target.classList.toggle('playing', isIntersecting);
 }, { threshold: 0.3 });
 document.querySelectorAll('[data-demo]').forEach((demo) => stage.observe(demo));
+
+// "Other systems?" opens the dialog that asks which system the visitor wants Raven on (src/layouts/Base.astro). The
+// answer goes to /wanted, which counts it (src/pages/wanted.ts). Nothing is remembered in the browser, so the dialog
+// asks again on the next visit.
+const wanted = document.querySelector<HTMLDialogElement>('#wanted');
+if (wanted) {
+  const ask = wanted.querySelector<HTMLFormElement>('.ask')!;
+  const thanks = wanted.querySelector<HTMLFormElement>('.thanks')!;
+  const send = wanted.querySelector<HTMLButtonElement>('.send')!;
+  const error = wanted.querySelector<HTMLElement>('.error')!;
+  const picked = () => [...ask.querySelectorAll<HTMLInputElement>('input[name="platform"]:checked')].map((box) => box.value);
+
+  for (const opener of document.querySelectorAll('[data-wanted]')) {
+    opener.addEventListener('click', () => {
+      ask.reset();
+      ask.hidden = false;
+      thanks.hidden = true;
+      error.hidden = true;
+      send.disabled = true;
+      wanted.showModal();
+    });
+  }
+  ask.addEventListener('change', () => { send.disabled = picked().length === 0; });
+  // a click on the dimmed page around the dialog closes it
+  wanted.addEventListener('click', (e) => { if (e.target === wanted) wanted.close(); });
+  send.addEventListener('click', async () => {
+    send.disabled = true;
+    error.hidden = true;
+    try {
+      const res = await fetch('/wanted', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ platforms: picked() }) });
+      if (!res.ok) throw new Error(String(res.status));
+      ask.hidden = true;
+      thanks.hidden = false;
+      thanks.querySelector<HTMLButtonElement>('button')?.focus();
+    } catch {
+      error.hidden = false;
+      send.disabled = false;
+    }
+  });
+}

@@ -14,3 +14,14 @@ export const DOWNLOAD_URL = '/download';
 
 /** What Raven runs on, said next to the download button. */
 export const REQUIREMENTS = 'Apple Silicon · macOS 13 or later';
+
+/** The systems Raven doesn't run on yet, as the "other systems" dialog offers them. The id is what is counted
+ *  (event "Platform request"): don't rename one, or its count starts over. */
+export const PLATFORMS = [
+  { id: 'windows', name: 'Windows' },
+  { id: 'linux', name: 'Linux' },
+  { id: 'mac-intel', name: 'Mac with Intel' },
+  { id: 'iphone', name: 'iPhone' },
+  { id: 'ipad', name: 'iPad' },
+  { id: 'android', name: 'Android' },
+] as const;

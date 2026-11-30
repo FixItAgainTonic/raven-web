@@ -65,7 +65,10 @@ const app = {
     <p class="sub">All of it, a few sites, or only what you approve.</p>
     <p class="lede">Raven is a browser for the Mac with an MCP server inside. Claude, Codex, Cursor and the rest open tabs, read, click and type in your real browser, signed in as you, while you keep working in it.</p>
     <div class="cta">
-      <a class="button" href={`${DOWNLOAD_URL}?from=hero`}>Download Raven for Mac</a>
+      <div class="buttons">
+        <a class="button" href={`${DOWNLOAD_URL}?from=hero`}>Download Raven for Mac</a>
+        <button class="button ghost" type="button" data-wanted>Other systems</button>
+      </div>
       <small>{REQUIREMENTS}</small>
     </div>
   </section>
@@ -141,7 +144,10 @@ const app = {
     <h2>He’s waiting.</h2>
     <p>Download it, drag it to Applications, connect your agent.</p>
     <div class="cta">
-      <a class="button" href={`${DOWNLOAD_URL}?from=closing`}>Download Raven for Mac</a>
+      <div class="buttons">
+        <a class="button" href={`${DOWNLOAD_URL}?from=closing`}>Download Raven for Mac</a>
+        <button class="button ghost" type="button" data-wanted>Other systems</button>
+      </div>
       <small>{REQUIREMENTS}</small>
     </div>
   </section>

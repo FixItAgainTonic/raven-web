@@ -123,3 +123,31 @@ p { margin: 0; text-wrap: pretty; }
 
 @media (max-width: 560px) { .nav nav a[href^="/#"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+
+/* "Other systems?": a text button beside the requirements, and the dialog it opens. */
+button.link { font: inherit; color: var(--text-2); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(235, 231, 223, 0.35); text-underline-offset: 3px; }
+button.link:hover { color: var(--text); text-decoration-color: currentColor; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wanted { width: min(460px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7); }
+.wanted::backdrop { background: rgba(5, 5, 7, 0.72); }
+.wanted form { position: relative; padding: 28px 28px 26px; }
+.wanted form[hidden] { display: none; }
+.wanted h2 { font-size: 26px; padding-right: 28px; }
+.wanted p { color: var(--text-2); font-size: 16px; margin-top: 12px; }
+.wanted .close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+.wanted .close:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+.wanted fieldset { border: 0; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wanted label { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 16px; }
+.wanted label:has(input:checked) { border-color: var(--crimson); background: rgba(193, 39, 45, 0.12); }
+.wanted input { width: 17px; height: 17px; accent-color: var(--crimson); margin: 0; }
+.wanted .row { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.wanted .row small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.wanted .button { border: 0; font: 600 16px/1 var(--sans); padding: 13px 24px; cursor: pointer; }
+.wanted .button:disabled { background: #3a3a40; color: var(--muted); cursor: default; }
+.wanted .error { color: #f08a8e; font-size: 14px; }
+.wanted .thanks .button { margin-top: 22px; }
+@media (max-width: 400px) { .wanted fieldset { grid-template-columns: 1fr; } }
+.cta .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.button.ghost { background: none; color: var(--text); border: 1px solid rgba(235, 231, 223, 0.28); font: 600 17px/1.55 var(--sans); cursor: pointer; padding: 13px 24px; }
+.button.ghost:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(235, 231, 223, 0.5); }
+@media (min-width: 940px) { .hero .cta .buttons { justify-content: flex-start; } }

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, DOWNLOAD_URL } from '../config';
+import { SITE, DOWNLOAD_URL, PLATFORMS } from '../config';
 
 interface Props { title: string; description: string; path: string; }
 const { title, description, path } = Astro.props;
@@ -39,6 +39,30 @@ const image = new URL('/og.png', SITE).href;
       </nav>
     </header>
     <main><slot /></main>
+
+    <dialog class="wanted" id="wanted" aria-labelledby="wanted-title">
+      <form method="dialog" class="ask">
+        <button class="close" value="close" aria-label="Close">×</button>
+        <h2 id="wanted-title">Raven for another system</h2>
+        <p>Today Raven runs on Macs with Apple Silicon. We’re working on the others, and we’ll start with the ones people ask for most. Which do you need?</p>
+        <fieldset>
+          <legend class="sr">Systems you want Raven on</legend>
+          {PLATFORMS.map((p) => (
+            <label><input type="checkbox" name="platform" value={p.id} /><span>{p.name}</span></label>
+          ))}
+        </fieldset>
+        <div class="row">
+          <button class="button send" type="button" disabled>Send</button>
+          <small>We count your answer and keep nothing else.</small>
+        </div>
+        <p class="error" hidden>That didn’t go through. Try again in a moment.</p>
+      </form>
+      <form method="dialog" class="thanks" hidden>
+        <h2>Noted. Thank you.</h2>
+        <p>Every answer moves that system up the list.</p>
+        <button class="button" value="close">Close</button>
+      </form>
+    </dialog>
     <footer class="foot">
       <p>Raven, a browser with a darker side.</p>
       <p>
