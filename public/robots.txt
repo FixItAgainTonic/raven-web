@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /download
 Disallow: /updates/
-Sitemap: https://ravenbrowser.app/sitemap-index.xml
+Sitemap: https://raven-browser.com/sitemap-index.xml
