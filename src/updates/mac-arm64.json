@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.1",
+  "currentRelease": "0.2.2",
   "releases": [
+    {
+      "version": "0.2.2",
+      "updateTo": {
+        "version": "0.2.2",
+        "name": "Raven 0.2.2",
+        "pub_date": "2026-12-01T13:23:16.918Z",
+        "notes": "- **Passkeys from 1Password and Bitwarden work.** Signing in with a passkey kept in your password manager failed at the last step. It goes through now, with “Hide passkeys from websites” left on.\n- **An assistant's note no longer covers what you need to click.** When a site or your password manager shows something at the top of the page, the note moves below it.\n- **Assistants stay connected when Raven restarts.** After an update or a restart, Claude and the others pick up where they were, without reconnecting by hand.\n- **Sites with a certificate Raven doesn't trust can be opened anyway.** A printer, a router, a development server: the error page explains and offers “Proceed anyway”, remembered for that certificate only.\n- **Sites that ask for a name and password get asked.** Pages behind HTTP sign-in showed an error; Raven now asks you on the page that wants them.\n- **Permission requests show everything.** A long link no longer pushes Block and Allow out of view, and a request to open another app names the app.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.2/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.1",
       "updateTo": {
