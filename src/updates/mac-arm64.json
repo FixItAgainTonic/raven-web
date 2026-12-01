@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.3",
+  "currentRelease": "0.2.4",
   "releases": [
+    {
+      "version": "0.2.4",
+      "updateTo": {
+        "version": "0.2.4",
+        "name": "Raven 0.2.4",
+        "pub_date": "2026-12-01T16:38:05.815Z",
+        "notes": "- **A meeting asks once.** A site that wants your camera and microphone asks one question for both, and your answer lasts: no more answering the same thing over and over during a call. *Remember for this site* comes ticked, so next time it doesn't ask at all.\n- **Fewer questions.** Keeping the screen awake during a call is allowed without asking, as in other browsers.\n- **A new look for the question.** It appears in the middle of the page, with the site's icon and name and, under it, what the site wants.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.4/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.3",
       "updateTo": {
