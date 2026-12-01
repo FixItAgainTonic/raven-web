@@ -5,18 +5,28 @@ import Base from '../layouts/Base.astro';
   <section class="prose">
     <img class="witness" src="/nero/suspicious.svg" alt="The crow, looking suspicious" width="1000" height="800" />
     <h1>Privacy</h1>
-    <p class="updated">Last updated 30 November 2026</p>
+    <p class="updated">Last updated 1 December 2026</p>
 
     <h2>The browser</h2>
-    <p>Raven has no account and sends no statistics about what you do. Your tabs, history, spaces and settings stay on your Mac, in <code>~/Library/Application Support/Raven</code>.</p>
+    <p>Raven has no account and sends no statistics about what you do. Your tabs, history, spaces and settings stay on your Mac, in <code>~/Library/Application Support/Raven</code>, unless you turn on sync, described below.</p>
     <p>Raven talks to the outside on its own in these cases only:</p>
     <ul>
       <li><strong>Updates.</strong> Once a day Raven asks this site whether a new version is out. The request says which version of Raven is asking and nothing else. We count those requests by version, to know how many copies are in use. Like any request on the internet it arrives from an IP address; we don’t store it with the count. You can turn the daily check off in Settings › About.</li>
       <li><strong>Extensions.</strong> If you install extensions, Raven fetches them and their updates from the Chrome Web Store, as Chrome does. Google sees those requests.</li>
       <li><strong>Search.</strong> What you type in the bar and send goes to the search engine you chose in Settings.</li>
+      <li><strong>Sync.</strong> Off unless you turn it on in Settings › Sync. Then your spaces, favorites, pinned tabs and folders, with their names and addresses, are kept in your own iCloud or your own Google Drive, so that your other Macs can read them. They go from your Mac straight to Apple or to Google. They never reach us, and we can’t see them. Today’s tabs, history, logins and settings are not synced.</li>
     </ul>
     <p>The sites you visit see what any browser shows them. Raven presents itself as Chrome on a Mac.</p>
     <p>AI assistants can use Raven only on your Mac, through a private local connection, and only after you allow each one. Nothing about that passes through us.</p>
+
+    <h2>Sync with iCloud</h2>
+    <p>Raven uses the iCloud account your Mac is signed in to, and keeps what is synced in your private iCloud database, in an encrypted field. Only your own devices can read it. Turning sync off removes this Mac’s part of it.</p>
+
+    <h2>Sync with Google Drive</h2>
+    <p>If you choose Google Drive, you sign in to Google in a tab and allow Raven one thing: a folder of its own in your Drive, which Google calls application data. Raven can’t see or change any other file in your Drive, your mail, or anything else in your Google account. It reads your email address, to show you which account is connected.</p>
+    <p>In that folder Raven keeps one small file for each of your Macs, with what is synced. It reads and writes those files to keep your Macs the same, and does nothing else with them: nothing is sent to us or to anyone else, nothing is used for advertising, and nobody reads it. The permission you gave is kept on your Mac, encrypted.</p>
+    <p>Disconnect, in Settings › Sync, removes this Mac’s file from your Drive and hands the permission back to Google. You can also take it back yourself at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+    <p>Raven’s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
     <h2>This site</h2>
     <p>This site sets no cookies and stores nothing in your browser. It counts visits with Vercel Web Analytics, which tells visitors apart by a hash that changes every day and can’t be traced back to you. It counts downloads the same way: how many, and from which button.</p>
