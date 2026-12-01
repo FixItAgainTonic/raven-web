@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.2",
+  "currentRelease": "0.2.3",
   "releases": [
+    {
+      "version": "0.2.3",
+      "updateTo": {
+        "version": "0.2.3",
+        "name": "Raven 0.2.3",
+        "pub_date": "2026-12-01T14:15:20.420Z",
+        "notes": "- **Your spaces and pinned tabs on every Mac.** Settings ▸ Sync keeps spaces, favorites, pinned tabs and folders the same on all your Macs. Today's tabs, logins and settings stay on each one.\n- **In your own iCloud or Google Drive.** Pick iCloud and it uses the account your Mac is signed in to; pick Google Drive and you sign in once. Nothing to install, and nothing is kept on a server of Raven's. Google Drive is open to a few accounts while Google reviews Raven.\n- **A tab you have open doesn't vanish.** If you unpin or remove it on another Mac, it becomes one of Today's tabs here.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.3/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.2",
       "updateTo": {
