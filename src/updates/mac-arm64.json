@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.4",
+  "currentRelease": "0.2.5",
   "releases": [
+    {
+      "version": "0.2.5",
+      "updateTo": {
+        "version": "0.2.5",
+        "name": "Raven 0.2.5",
+        "pub_date": "2026-12-02T10:11:20.286Z",
+        "notes": "- **Nero on the error page.** When a page can't load, Raven's raven shows you why: he holds the plug when you're offline, looks down a hole when the address doesn't exist, waits at a closed door when the site doesn't answer, and eyes an open padlock when a certificate can't be trusted. A line under the title says what to do.\n- **1Password 7 without the warning.** Its extension works on its own, and no longer complains about an unverified browser.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.5/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.4",
       "updateTo": {
