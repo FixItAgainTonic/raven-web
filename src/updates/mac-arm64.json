@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.5",
+  "currentRelease": "0.2.6",
   "releases": [
+    {
+      "version": "0.2.6",
+      "updateTo": {
+        "version": "0.2.6",
+        "name": "Raven 0.2.6",
+        "pub_date": "2026-12-02T11:49:18.096Z",
+        "notes": "- **Sharing your screen, the way you expect.** When a site asks to see your screen (Present in Meet, a call in Slack), Raven shows its own sheet with three choices: a tab, a window of any app, or the entire screen, each with a picture of what you'd share. A tab you share comes on screen, and keeps showing even when you switch to another. Nero presents.\n- **One question instead of two.** Choosing what to share is the answer: Raven no longer asks first whether the site may record your screen.\n- **macOS asks once.** To share a window or the screen, turn Raven on in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording; the sheet tells you when it's needed. Sharing a tab works without it.\n- **Screenshots leave the sidebar alone.** With the sidebar hidden, aiming a screenshot (⌘⇧4) at the window's left edge no longer slides it open.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.6/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.5",
       "updateTo": {
