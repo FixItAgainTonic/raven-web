@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.7",
+  "currentRelease": "0.2.8",
   "releases": [
+    {
+      "version": "0.2.8",
+      "updateTo": {
+        "version": "0.2.8",
+        "name": "Raven 0.2.8",
+        "pub_date": "2026-12-03T10:40:10.606Z",
+        "notes": "- **1Password Nightly counts as 1Password.** Assistants' sign-in (the unlock window, sealed passwords) now works with the Nightly edition of the extension, which Raven didn't recognise as a password manager.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.8/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.7",
       "updateTo": {
