@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.9",
+  "currentRelease": "0.2.10",
   "releases": [
+    {
+      "version": "0.2.10",
+      "updateTo": {
+        "version": "0.2.10",
+        "name": "Raven 0.2.10",
+        "pub_date": "2026-12-03T11:58:44.361Z",
+        "notes": "- **Assistants really see 1Password's banner now.** 0.2.9 looked for it in the wrong place: the login 1Password offers is drawn in a frame of its own. An assistant's view of the page now ends with that banner and its buttons, so it picks the login by name.\n- **⇧⌘C copies the link everywhere.** Some sites keep that shortcut for themselves (Google Docs opened its word count instead): Raven now takes it first.\n- **Nero in the \"Link copied\" note** is seen in three-quarter view, like in the app's icons, instead of in profile.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.10/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.9",
       "updateTo": {
