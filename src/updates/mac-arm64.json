@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.10",
+  "currentRelease": "0.2.11",
   "releases": [
+    {
+      "version": "0.2.11",
+      "updateTo": {
+        "version": "0.2.11",
+        "name": "Raven 0.2.11",
+        "pub_date": "2026-12-03T12:06:31.932Z",
+        "notes": "- **A tidier \"Link copied\".** The note over the page is as wide as what it says, with its picture and words centred, and its shadow no longer shows as a rectangle on white pages.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.11/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.10",
       "updateTo": {
