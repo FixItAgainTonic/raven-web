@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.6",
+  "currentRelease": "0.2.7",
   "releases": [
+    {
+      "version": "0.2.7",
+      "updateTo": {
+        "version": "0.2.7",
+        "name": "Raven 0.2.7",
+        "pub_date": "2026-12-03T10:20:12.755Z",
+        "notes": "- **Assistants can sign in for you, without seeing a password.** A new setting, off until you turn it on (Settings ▸ AI Assistants ▸ Let assistants sign in to sites): an assistant fills the logins saved in your password manager, and when the manager is locked Raven shows you its unlock screen in a small window that only you can type in.\n- **And when you're away from the Mac.** With \"Let assistants receive sealed passwords\" on, the assistant gives you a link to raven-browser.com/seal. You type the password there, the page seals it in your browser for your Raven alone, and you paste the result in the chat. The assistant passes it on without being able to read it, and your Mac shows a notification when it is used. Nero doesn't look.\n- **Forms filled at a human pace.** Assistants now wait for a page to react to each field before sending a form, so sign-ins guarded by Cloudflare's Turnstile no longer answer \"Complete the Turnstile verification\".\n- **Uploads that say what happened.** When macOS keeps a folder (Documents, Desktop, Downloads) from Raven, an assistant's upload now says so, and how to allow it, instead of claiming the file was passed.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.7/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.6",
       "updateTo": {
