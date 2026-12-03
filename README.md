@@ -17,6 +17,10 @@ npm run build
 - `public/nero/`: the crow's stills and the animated cookie scene, SVGs from the app's repository
   (`design/crow/nero3d/hd/`) without their background rectangle. The site calls him "the crow", never by name.
 - `src/config.ts`: the site's address and where the releases are.
+- `public/seal/index.html`: `/seal`, where someone away from their Mac seals a password for their Raven (the app's
+  `src/main/mcp/sealed.js` makes the link and opens the result). It stands alone on purpose: no layout, no script of the
+  site's, no analytics, and it makes no request (`vercel.json` sends its Content-Security-Policy). Keep it that way, and
+  change the sealing steps only together with the app.
 - `src/pages/download.ts`: `/download` counts the download and sends the browser to the latest release's `Raven.dmg`.
 - `src/pages/updates/mac-arm64.json.ts`: the update feed every installed Raven asks once a day. It serves
   `src/updates/mac-arm64.json` and counts the checks by version. **Its address never changes**: it is written inside
