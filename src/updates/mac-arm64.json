@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.12",
+  "currentRelease": "0.2.13",
   "releases": [
+    {
+      "version": "0.2.13",
+      "updateTo": {
+        "version": "0.2.13",
+        "name": "Raven 0.2.13",
+        "pub_date": "2026-12-06T15:19:59.077Z",
+        "notes": "- **The whole address, on as many lines as it takes.** A long address now wraps in its field (`⌘L`), which grows with it, instead of running off the edge.\n- **A Peek has an address too.** Click its title to read, copy or change it; the Peek stays in view underneath.\n- **1Password in a Peek.** It now fills in the page you are peeking at, not the one under it.\n- **1Password keeps unlocking with its app.** Raven no longer leaves its helper running in the background, a new one each time, until unlocking stopped answering.\n- **Salesforce Inspector Reloaded works**: its button appears on your org's pages.\n- **Cookies**: \"Accept\" also answers banners whose buttons aren't real buttons (quadrifor.it).",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.13/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.12",
       "updateTo": {
