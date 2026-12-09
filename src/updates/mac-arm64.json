@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.13",
+  "currentRelease": "0.2.14",
   "releases": [
+    {
+      "version": "0.2.14",
+      "updateTo": {
+        "version": "0.2.14",
+        "name": "Raven 0.2.14",
+        "pub_date": "2026-12-09T17:20:23.708Z",
+        "notes": "- **Pop-ups you asked for open.** A window opened by a button inside a box from another site (a voucher after an order, a payment step) was blocked as if nobody had clicked. Not any more.\n- **Nero caws without the blink.** The red disc behind him on the update card no longer flickers.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.14/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.13",
       "updateTo": {
