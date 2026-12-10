@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.14",
+  "currentRelease": "0.2.15",
   "releases": [
+    {
+      "version": "0.2.15",
+      "updateTo": {
+        "version": "0.2.15",
+        "name": "Raven 0.2.15",
+        "pub_date": "2026-12-10T13:08:29.935Z",
+        "notes": "- **New Folder, where you look for it.** Right-click the free space under your tabs, a pinned tab, a folder or the space's name: \"New Folder\" is there. It was only in the File menu (⌥⌘N) and in a spot that disappears once the sidebar fills up.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.15/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.14",
       "updateTo": {
