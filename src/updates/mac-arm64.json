@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.15",
+  "currentRelease": "0.2.16",
   "releases": [
+    {
+      "version": "0.2.16",
+      "updateTo": {
+        "version": "0.2.16",
+        "name": "Raven 0.2.16",
+        "pub_date": "2026-12-11T12:36:32.181Z",
+        "notes": "- **Other apps' shortcuts keep working.** If you left Raven with the cursor in a password field, macOS kept hiding your keys from every other app, so their global shortcuts and text expanders went deaf until you quit Raven. Raven now lets go as soon as you leave.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.16/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.15",
       "updateTo": {
