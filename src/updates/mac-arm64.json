@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.17",
+  "currentRelease": "0.2.18",
   "releases": [
+    {
+      "version": "0.2.18",
+      "updateTo": {
+        "version": "0.2.18",
+        "name": "Raven 0.2.18",
+        "pub_date": "2026-12-16T10:02:23.915Z",
+        "notes": "- **Raven no longer hammers sites for their icons.** When a tab's icon failed to load (for instance on a Mac that had just woken up offline), the sidebar fell back to the site's /favicon.ico and, if that failed too, asked for it again, and again: hundreds of requests a minute, day and night, to the sites of your pinned tabs, even asleep. A site whose /favicon.ico leads to its home page sent the whole page each time. Raven now asks each icon address at most once, remembers for hours the ones that fail, cuts off an answer that is a web page instead of an image, and never sends more than a few icon requests to a site in ten minutes.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.18/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.17",
       "updateTo": {
