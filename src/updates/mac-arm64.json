@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.18",
+  "currentRelease": "0.2.19",
   "releases": [
+    {
+      "version": "0.2.19",
+      "updateTo": {
+        "version": "0.2.19",
+        "name": "Raven 0.2.19",
+        "pub_date": "2026-12-20T10:09:37.346Z",
+        "notes": "- **Links from other apps ask which space they open in.** With more than one space, a link you click in Mail, Slack or a chat brings up your spaces: pick one with a click, the arrows or its number. Tick \"Always open links from other apps here\" to stop being asked, and change it any time in Settings ▸ General ▸ Open links from other apps in (\"Ask every time\", the space on screen, or a space by name). Links that arrive while Raven is asking join the same answer.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.19/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.18",
       "updateTo": {
