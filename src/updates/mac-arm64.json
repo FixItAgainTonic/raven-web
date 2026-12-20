@@ -1,6 +1,16 @@
 {
-  "currentRelease": "0.2.19",
+  "currentRelease": "0.2.20",
   "releases": [
+    {
+      "version": "0.2.20",
+      "updateTo": {
+        "version": "0.2.20",
+        "name": "Raven 0.2.20",
+        "pub_date": "2026-12-20T14:20:12.909Z",
+        "notes": "- **Signing in with Google works.** Google's sign-in, on its own pages and through \"Sign in with Google\" on other sites, answered \"This browser or app may not be secure\" when you typed your email. It now takes Raven for the Chrome it is built on, and goes on to your password or passkey.",
+        "url": "https://github.com/FixItAgainTonic/raven-web/releases/download/v0.2.20/Raven-mac-arm64.zip"
+      }
+    },
     {
       "version": "0.2.19",
       "updateTo": {
